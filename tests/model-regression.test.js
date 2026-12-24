@@ -55,13 +55,14 @@ const document={
  },
  createElement(){return {innerHTML:'',appendChild(){},className:'',dataset:{},querySelector(){return fake();}}}
 };
-const context={document,console:{error(){}},Math,Number,String,Object,Array,JSON,Map,Set,Blob:function(){},URL:{createObjectURL(){return ''},revokeObjectURL(){}},print(){}};
+const runtimeErrors=[];
+const context={document,console:{error(...args){runtimeErrors.push(args.map(x=>String(x)).join(' '));}},Math,Number,String,Object,Array,JSON,Map,Set,Blob:function(){},URL:{createObjectURL(){return ''},revokeObjectURL(){}},print(){}};
 let instrumented=source.replace(/\}\)\(\);\s*$/,'globalThis.__riskLast=last;})();');
 assert.notEqual(instrumented,source,'Could not instrument Risk closure for numerical test');
 new vm.Script(instrumented,{filename:'app.js'}).runInNewContext(context);
 elements.get('loadDemoBtn').onclick();
 const first=context.__riskLast;
-assert.ok(first,'Demo run must produce a result object');
+assert.ok(first,'Demo run must produce a result object: '+elements.get('validationText').textContent+' '+runtimeErrors.join(' | '));
 assert.equal(first.hazards.length,7);
 assert.equal(first.mitigations.length,6);
 assert.equal(first.structures.length,6);
