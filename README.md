@@ -33,3 +33,10 @@ All outputs are preliminary decision-support screening. Site-specific hazard mod
 - `docs/MODEL_METHOD.md` — equations, assumptions and limits
 - `.github/workflows/pages.yml` — GitHub Pages deployment
 
+
+## Automated validation
+
+- `tests/validate.js` checks model structure, required UI bindings, bounded outputs, cascade cap, AAL screening expression, TOPSIS/Pareto presence, HTML ID uniqueness and responsive breakpoints.
+- GitHub Actions runs the validation on pushes and pull requests.
+- These are structural regression checks; they do not constitute calibration against observed hazard-loss data or certification of the model.
+- The critical-service priority index is explicitly defined as normalized relative risk multiplied by the user-entered critical-service importance (0–1); it is a prioritization indicator, not a probability or loss estimate.
