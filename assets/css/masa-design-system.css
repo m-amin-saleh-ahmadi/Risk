@@ -73,3 +73,19 @@ a{transition:color .18s ease,opacity .18s ease}button,.btn,[role=button]{transit
 .masa-footer-bottom{padding-top:18px!important}
 @media(max-width:1050px){.masa-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){.masa-footer::before{min-height:132px;margin-bottom:18px;border-radius:16px;background-position:center}.masa-footer-inner{grid-template-columns:1fr!important}.masa-footer .masa-social-links{grid-template-columns:1fr}.masa-footer-inner>section{padding:13px}}
+
+
+/* Risk — English-first decision science interface and visual hierarchy */
+body{font-family:Inter,"DM Sans",system-ui,sans-serif;line-height:1.7}
+:where(.hero,.system-card,.input-panel,.result-card,.result-kpi,.method-grid article){border-radius:17px}
+:where(.hero){position:relative;isolation:isolate;border:1px solid rgba(85,213,199,.3);box-shadow:0 24px 70px rgba(0,0,0,.24)}
+:where(.section,.workspace,.results-section){scroll-margin-top:100px}
+:where(.input-panel,.result-card,.result-kpi,.method-grid article){box-shadow:0 14px 36px rgba(0,0,0,.16)}
+:where(.input-panel,.result-card,.method-grid article){border-color:rgba(115,157,184,.24)}
+:where(.btn,.side-tab,.field input,.field select){font-family:Inter,system-ui,sans-serif}
+:where(button,.btn,.side-tab){min-height:40px}
+:where(input,select,textarea){min-height:42px}
+:where(.field-grid,.results-grid,.result-summary-grid,.method-grid){gap:14px}
+:where(table){border-collapse:separate;border-spacing:0}
+:where(pre,.formula,code){max-width:100%;overflow-x:auto}
+@media(max-width:760px){.hero{padding:42px 5%!important;min-height:0}.workspace{padding-top:48px!important}.input-panel{padding:17px!important}.result-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
