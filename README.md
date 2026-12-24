@@ -4,7 +4,7 @@ A map-free, Persian-first GitHub Pages decision-support workspace for multi-haza
 
 ## Open the website
 After GitHub Pages is enabled and the first deployment succeeds:
-https://m-amin-saleh-ahmadi.github.io/masa-physics-informed-riskchanges/
+https://m-amin-saleh-ahmadi.github.io/Risk/
 
 ## Current capabilities
 - Manual project, exposure, asset, planning-horizon and discount-rate inputs.
