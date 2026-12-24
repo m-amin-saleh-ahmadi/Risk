@@ -2,24 +2,21 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-
 const html = fs.readFileSync('index.html', 'utf8');
 const app = fs.readFileSync('app.js', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 new vm.Script(app, { filename: 'app.js' });
-
-const ids = [...html.matchAll(/<[a-z][^>]*\\bid=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
+const ids = [...html.matchAll(/<[a-z][^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
 assert.deepEqual([...new Set(duplicates)], [], 'HTML IDs must be unique');
-
 for (const id of ['projectName','population','assetValue','replacementCost','horizon','discountRate','criticality','fragilityBeta','fragilityMid','physicsWeight','trainEpochs','runAnalysisBtn','kpiAal','kpiRisk','kpiPeople','kpiService','kpiStructure','hazardChart','physicsChart','cascadeOutput','mitigationTable','structureTable','decisionTable']) {
   assert.ok(ids.includes(id), 'Missing UI binding: ' + id);
 }
 for (const id of ['flood','earthquake','landslide','wildfire','drought','heat','storm']) {
   assert.ok(app.includes('["' + id + '"'), 'Missing hazard driver: ' + id);
 }
-assert.equal((app.match(/\\{id:"(?:flood|seismic|slope|heat|fire|water)"/g) || []).length, 6, 'Expected six mitigation packages');
-assert.equal((app.match(/\\{id:"(?:rc|steel|isolated|masonry|lightsteel|hybrid)"/g) || []).length, 6, 'Expected six structural typologies');
+assert.equal((app.match(/\{id:"(?:flood|seismic|slope|heat|fire|water)"/g)||[]).length,6,'Expected six mitigation packages');
+assert.equal((app.match(/\{id:"(?:rc|steel|isolated|masonry|lightsteel|hybrid)"/g)||[]).length,6,'Expected six structural typologies');
 for (const token of ['function train()','function topsis(','function calculate()','function run()','function csv()','function json()','servicePriority=risk*criticality','cascade=1+Math.min(.5','baseAal=hr.reduce','monotonic:points.every','clamp(sigmoid']) {
   assert.ok(app.includes(token), 'Missing model invariant: ' + token);
 }
