@@ -57,11 +57,11 @@ const document={
 };
 const runtimeErrors=[];
 const context={document,console:{error(...args){runtimeErrors.push(args.map(x=>String(x)).join(' '));}},Math,Number,String,Object,Array,JSON,Map,Set,Blob:function(){},URL:{createObjectURL(){return ''},revokeObjectURL(){}},print(){}};
-let instrumented=source.replace(/\}\)\(\);\s*$/,'globalThis.__riskLast=last;})();');
+let instrumented=source.replace(/\}\)\(\);\s*$/,'globalThis.__riskGetLast=()=>last;})();');
 assert.notEqual(instrumented,source,'Could not instrument Risk closure for numerical test');
 new vm.Script(instrumented,{filename:'app.js'}).runInNewContext(context);
 elements.get('loadDemoBtn').onclick();
-const first=context.__riskLast;
+const first=context.__riskGetLast();
 assert.ok(first,'Demo run must produce a result object: '+elements.get('validationText').textContent+' '+runtimeErrors.join(' | '));
 assert.equal(first.hazards.length,7);
 assert.equal(first.mitigations.length,6);
@@ -77,7 +77,7 @@ assert.ok(first.structures.every(x=>Number.isFinite(x.topsis)&&x.topsis>=0&&x.to
 const originalAal=first.aal, originalRisk=first.risk;
 elements.get('criticality').value='0.2';
 elements.get('runAnalysisBtn').onclick();
-const second=context.__riskLast;
+const second=context.__riskGetLast();
 assert.ok(Math.abs(second.aal-originalAal)<1e-9,'Criticality must not alter financial AAL');
 assert.ok(Math.abs(second.risk-originalRisk)<1e-9,'Criticality must not alter relative physical risk');
 assert.ok(Math.abs(second.servicePriority-second.risk*0.2)<1e-9,'Criticality must scale service-priority output');
