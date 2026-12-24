@@ -16,3 +16,4 @@ jobs:
         run: |
           node --check app.js
           node tests/validate.js
+          node tests/model-regression.test.js
