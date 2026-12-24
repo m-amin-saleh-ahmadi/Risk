@@ -20,7 +20,8 @@ assert.equal((app.match(/\{id:"(?:rc|steel|isolated|masonry|lightsteel|hybrid)"/
 for (const token of ['function train()','function topsis(','function calculate()','function run()','function csv()','function json()','servicePriority=risk*criticality','cascade=1+Math.min(.5','baseAal=hr.reduce','monotonic:points.every','clamp(sigmoid']) {
   assert.ok(app.includes(token), 'Missing model invariant: ' + token);
 }
-assert.ok(css.includes('@media(max-width:850px)'), 'Tablet breakpoint missing');
-assert.ok(css.includes('@media(max-width:620px)'), 'Mobile breakpoint missing');
+assert.ok(css.includes('@media(max-width:1050px)'), 'Desktop/tablet breakpoint missing');
+assert.ok(css.includes('@media(max-width:760px)'), 'Tablet/mobile breakpoint missing');
+assert.ok(css.includes('@media(max-width:430px)'), 'Small-screen breakpoint missing');
 assert.ok(html.includes('kpiService'), 'Critical-service KPI not wired');
 console.log('Risk structural validation passed: 7 hazards, 6 mitigation packages, 6 structural typologies, UI bindings, model invariants, unique IDs and responsive breakpoints.');
