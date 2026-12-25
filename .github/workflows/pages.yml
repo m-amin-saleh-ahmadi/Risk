@@ -44,7 +44,7 @@ jobs:
           print(f'Universal fractal shell injected into {changed} HTML pages.')
           PY
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - name: Deploy to GitHub Pages
