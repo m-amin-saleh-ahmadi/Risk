@@ -27,4 +27,7 @@ assert.ok(html.includes('kpiService'), 'Critical-service KPI not wired');
 assert.ok(html.includes('Mean hazard-weighted population proxy'), 'Population proxy must be labelled as a hazard-weighted proxy');
 assert.ok(html.includes('Mean of seven hazard-specific proxies; not unique persons'), 'Population proxy must disclose averaging and non-unique person limitation');
 assert.ok(html.includes('میانگین شاخص جمعیتی وزن‌دهی‌شده به مخاطرات'), 'Persian population proxy label missing');
+assert.ok(html.includes('Mean hazard-weighted population proxy'), 'English population proxy label missing');
+assert.ok(html.includes('Mean of seven hazard-specific proxies; not unique persons'), 'Population proxy limitation note missing');
+assert.ok(html.includes('میانگین هفت شاخص مختص هر مخاطره؛ بیانگر تعداد افراد یکتا نیست'), 'Persian population proxy limitation translation missing');
 console.log('Risk structural validation passed: 7 hazards, 6 mitigation packages, 6 structural typologies, UI bindings, model invariants, unique IDs and responsive breakpoints.');
