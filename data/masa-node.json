@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "node_id": "risk",
+  "kind": "specialist-site",
+  "repository": "m-amin-saleh-ahmadi/Risk",
+  "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+  "parent": "research-domain",
+  "domain": "research-and-systems-science",
+  "scope": "Probabilistic and cascading risk screening, uncertainty, mitigation portfolios, multi-criteria decision analysis and decision support.",
+  "non_scope": [
+    "Official RiskChanges software or certified reproduction",
+    "Hazard-specific calibrated fragility without evidence",
+    "Certified structural design"
+  ],
+  "capabilities": [
+    "hazard and exposure scenario screening",
+    "vulnerability and consequence modelling",
+    "uncertainty and sensitivity analysis",
+    "cascading-risk screening",
+    "annualised loss screening",
+    "mitigation portfolio comparison",
+    "TOPSIS and Pareto screening",
+    "decision reporting"
+  ],
+  "children": [
+    "risk-inputs",
+    "hazard-coupling",
+    "loss-screening",
+    "uncertainty",
+    "mitigation-options",
+    "mcda-and-pareto",
+    "decision-reports"
+  ],
+  "inputs": [
+    "hazard intensity and probability with units/definitions",
+    "exposure and asset value",
+    "vulnerability and consequence assumptions",
+    "validated R&D evidence where available",
+    "planning objectives and criteria",
+    "sanitised asset-integrity indicators from QC"
+  ],
+  "outputs": [
+    "risk-screening metrics",
+    "scenario and cascade summaries",
+    "uncertainty and sensitivity results",
+    "mitigation rankings",
+    "decision matrices and reports"
+  ],
+  "lateral_routes": [
+    {
+      "target": "rd",
+      "rationale": "methods, hazard evidence and validation feedback",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "mhrp",
+      "rationale": "risk prioritisation to resilience planning",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "qc",
+      "rationale": "risk-based inspection and asset criticality",
+      "mode": "curated-reference-or-reviewed-handoff"
+    },
+    {
+      "target": "cee",
+      "rationale": "general civil-engineering learning examples",
+      "mode": "curated-reference-or-reviewed-handoff"
+    }
+  ],
+  "flow_roles": {
+    "inbound": [
+      "manual project inputs",
+      "reviewed hazard evidence",
+      "sanitised asset indicators"
+    ],
+    "outbound": [
+      "risk metrics",
+      "mitigation options",
+      "decision matrices",
+      "review feedback"
+    ],
+    "feedback": [
+      "validation findings",
+      "method or source corrections",
+      "versioned review outcomes"
+    ]
+  },
+  "governance": {
+    "deployment": "independent GitHub Pages workflow",
+    "shared_navigation": "discovery-only",
+    "cross_site_writes": "not enabled by navigation",
+    "secrets": "never commit credentials or tokens",
+    "approval": "required for public or social publication"
+  },
+  "validation": {
+    "status": "describe-per-module",
+    "scientific_validation": "must be documented per method; repository structure tests are not scientific validation"
+  }
+}
