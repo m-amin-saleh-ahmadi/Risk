@@ -31,7 +31,8 @@ assert.ok(html.includes('Mean hazard-weighted population proxy'), 'English popul
 assert.ok(html.includes('Mean of seven hazard-specific proxies; not unique persons'), 'Population proxy limitation note missing');
 assert.ok(html.includes('میانگین هفت شاخص مختص هر مخاطره؛ بیانگر تعداد افراد یکتا نیست'), 'Persian population proxy limitation translation missing');
 console.log('Risk structural validation passed: 7 hazards, 6 mitigation packages, 6 structural typologies, UI bindings, model invariants, unique IDs and responsive breakpoints.');
-\n
+
+
 assert.ok(app.includes('function offerFederationShare(r)'), 'Risk result-sharing adapter missing');
 assert.ok(app.includes("masa:result-ready"), 'Risk result-sharing event missing');
 assert.ok(app.includes("source_site:\"risk\""), 'Risk source identity missing');
