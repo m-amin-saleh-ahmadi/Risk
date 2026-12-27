@@ -71,7 +71,32 @@ function render(r){
  $("#flowOutput").innerHTML=[["01","System definition"],["02","Hazard drivers"],["03","Physics-informed model"],["04","Risk and cascades"],["05","Interventions"],["06","Pareto decision"]].map(x=>'<div class="flow-node"><b>'+x[0]+'</b><small>'+x[1]+"</small></div>").join("");
  $("#modelCaveats").innerHTML="<b>Interpretation and limitations:</b> This is scenario-based screening. AAL is calculated from annual probabilities and a surrogate loss function. Cascading coefficients are scenario approximations, not a joint probabilistic model. The curve is trained on "+(r.model.obsCount?"supplied observations":"a synthetic prior")+". Structural-system rankings use an initial relative profile and must be calibrated against governing codes, geotechnical conditions, structural analysis, local conditions, actual costs and expert review. The critical-service priority index equals the normalized relative-risk index multiplied by the user-entered critical-service importance (0–1); it is a prioritization indicator, not a probability or loss estimate. This tool is not sufficient for construction design or permitting.";
 }
-function run(){try{let bad=$$('input[type=number]').find(e=>!e.checkValidity());if(bad){$("#validationText").textContent="An input is outside its permitted range.";bad.focus();return}last=calculate();render(last);$("#validationText").textContent="Analysis complete; review assumptions in the report.";$("#results").scrollIntoView({behavior:"smooth"})}catch(e){console.error(e);$("#validationText").textContent="Calculation error: "+e.message}}
+function offerFederationShare(r){
+ let button=$("#masa-risk-share");
+ if(!button){button=document.createElement("button");button.id="masa-risk-share";button.type="button";button.className="btn btn-primary";button.style.margin="12px 0";$("#results").prepend(button);}
+ button.textContent="Prepare result for local M.A.S.A. network sharing";
+ button.onclick=()=>{
+  const data={
+   project:$("#projectName")?.value||"User-defined risk scenario",
+   horizon_years:num("horizon"),
+   hazards:r.hazards.map(h=>({id:h.id,intensity:h.intensity,annual_probability:h.prob,damage_ratio:h.damage,annual_loss_million_usd:h.annual})),
+   cascade_multiplier:r.cascade,aal_million_usd_per_year:r.aal,normalized_risk_index:r.risk,
+   people_screening:r.people,service_priority_index:r.servicePriority,
+   mitigation_options:r.mitigations.slice(0,5).map(m=>({name:m.name,annual_loss_avoided_million_usd:m.avoided,capital_cost_million_usd:m.cost,bcr:m.bcr,topsis:m.topsis,pareto:m.pareto})),
+   structural_options:r.structures.slice(0,5).map(x=>({name:x.name,resilience:x.resilience,lifecycle_cost_index:x.lifecycle,topsis:x.topsis,pareto:x.pareto})),
+   model:{source:r.model.source,epochs:r.model.epochs,mse:r.model.mse,monotonic:r.model.monotonic}
+  };
+  window.dispatchEvent(new CustomEvent("masa:result-ready",{detail:{
+   record_id:"risk-"+Date.now(),source_site:"risk",
+   units:{annual_loss:"USD million/year",capital_cost:"USD million",probability:"1",intensity:"normalized 0–1",risk_index:"normalized 0–100"},
+   method:"M.A.S.A. Risk browser-side physics-informed and cascading-risk screening",
+   assumptions:["Scenario screening only; not a calibrated forecast or design model","Cascade multipliers are simplified scenario approximations","Model may use a synthetic physics prior when observations are absent","Structural rankings are illustrative and require independent code-based assessment"],
+   data,provenance:{sources:[{uri:location.href,id:"risk-browser-analysis"}]},validation_status:"pending"
+  }}));
+  button.textContent="Prepared — confirm sharing in the M.A.S.A. exchange panel";
+ };
+}
+function run(){try{let bad=$$('input[type=number]').find(e=>!e.checkValidity());if(bad){$("#validationText").textContent="An input is outside its permitted range.";bad.focus();return}last=calculate();render(last);offerFederationShare(last);$("#validationText").textContent="Analysis complete; review assumptions in the report.";$("#results").scrollIntoView({behavior:"smooth"})}catch(e){console.error(e);$("#validationText").textContent="Calculation error: "+e.message}}
 function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function csv(){if(!last)return alert("Run the analysis first.");let rows=[["hazard","intensity","annual_probability","damage_ratio","annual_loss_million_usd"],...last.hazards.map(h=>[h.en,h.intensity,h.prob,h.damage,h.annual])];download("masa-hazard-risk.csv","\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 function json(){if(!last)return alert("Run the analysis first.");download("masa-risk-analysis.json",JSON.stringify(last,null,2),"application/json")}
