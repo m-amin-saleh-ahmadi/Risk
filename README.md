@@ -40,3 +40,10 @@ All outputs are preliminary decision-support screening. Site-specific hazard mod
 - GitHub Actions runs the validation on pushes and pull requests.
 - These are structural regression checks; they do not constitute calibration against observed hazard-loss data or certification of the model.
 - The critical-service priority index is explicitly defined as normalized relative risk multiplied by the user-entered critical-service importance (0–1); it is a prioritization indicator, not a probability or loss estimate.
+
+
+## Fractal federation node
+
+This repository is an autonomous specialist node in the M.A.S.A. fractal federation. Its machine-readable boundary and interfaces are documented in [`data/masa-node.json`](data/masa-node.json). The shared root architecture is [Fractal Federation Architecture](https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/docs/FRACTAL_FEDERATION_ARCHITECTURE.md), with the [network flow model](https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/data/fractal-flow-model.json).
+
+The node keeps its specialist scope, local calculations, tests and deployment independent. Shared navigation is discovery-only; data transfers require an explicit adapter or a reviewed, provenance-preserving hand-off. No navigation link grants write access or publication approval.
