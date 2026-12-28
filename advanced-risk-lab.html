@@ -60,4 +60,5 @@ $('spatialFile').addEventListener('change',async e=>{try{const f=e.target.files[
 $('clearLayer').addEventListener('click',()=>{if(layer)map.removeLayer(layer);layer=null;$('mapStatus').textContent='Imported layer cleared.'});
 $('sourceList').innerHTML=CFG.sources.map(s=>'<a class="source" href="'+s[1]+'" target="_blank" rel="noopener"><b>'+s[0]+'</b><small>Official / technical gateway ↗</small></a>').join('');
 </script><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-domain-explorer.js" defer></script>
+<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>
 </body></html>
