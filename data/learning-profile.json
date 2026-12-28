@@ -27,7 +27,8 @@
         "conformal_intervals"
       ],
       "physics": [
-        "elasticity_1d"
+        "elasticity_1d",
+        "wave_equation_1d"
       ],
       "learning_mode": "hybrid-when-structural-observations-exist"
     },
@@ -79,7 +80,8 @@
   ],
   "physics_plugins": [
     "shallow_water_2d",
-    "elasticity_1d"
+    "elasticity_1d",
+    "wave_equation_1d"
   ],
   "governance": {
     "training_status": "framework-and-tests-only",
