@@ -22,17 +22,17 @@ function hazards(){return H.map((h,i)=>{let tr=$('tr[data-hazard="'+h.id+'"]');r
 function matrix(){return H.map((_,i)=>H.map((__,j)=>{let e=$('[data-from="'+i+'"][data-to="'+j+'"]');return e?clamp(+e.value):0}))}
 function observations(){return $$("#observationRows .observation-row").map(r=>{let a=r.querySelectorAll("input");return{x:clamp(+a[0].value),y:clamp(+a[1].value)}}).filter(o=>Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.y>=0&&o.y<=1)}
 function sigmoid(z){return 1/(1+Math.exp(-Math.max(-30,Math.min(30,z))))}
-function prior(x,b,m){return clamp(sigmoid(b*(x-m)))}
+function prior(x,b,m){const lo=sigmoid(-b*m),hi=sigmoid(b*(1-m));return clamp((sigmoid(b*(x-m))-lo)/(hi-lo||1))}
 function train(){
  const beta=Math.max(.2,num("fragilityBeta")),mid=clamp(num("fragilityMid"),.05,.95),lambda=Math.max(0,num("physicsWeight")),epochs=Math.max(50,Math.min(2000,num("trainEpochs")));
  let obs=observations(),source=obs.length?"user observations":"synthetic physics prior";
  if(!obs.length)for(let i=0;i<=20;i++)obs.push({x:i/20,y:prior(i/20,beta,mid)});
  const N=8,W1=Array.from({length:N},(_,j)=>[Math.sin(j+1)*.7,Math.cos(j+2)*.7]),b1=Array(N).fill(0),W2=Array(N).fill(.15);let b2=-1.2,loss=0;
- function f(x,save){let z=W1.map((w,j)=>Math.tanh(w[0]*x+w[1]*.7+b1[j])),y=sigmoid(z.reduce((s,v,j)=>s+v*W2[j],b2));return save?{y,z}:y}
+ function f(x,save){let z=W1.map((w,j)=>Math.tanh(w[0]*x+w[1]*.7+b1[j])),p=sigmoid(z.reduce((s,v,j)=>s+v*W2[j],b2)),y=clamp(x)*p;return save?{y,z,p}:y}
  const lr=.035;
  for(let ep=0;ep<epochs;ep++){
   let g1=W1.map(()=>[0,0]),gb1=Array(N).fill(0),g2=Array(N).fill(0),gb2=0,total=0;
-  function add(x,target,w){let q=f(x,true),err=q.y-target;total+=w*err*err;let d=2*w*err*q.y*(1-q.y);for(let j=0;j<N;j++){g2[j]+=d*q.z[j];let dh=d*W2[j]*(1-q.z[j]*q.z[j]);g1[j][0]+=dh*x;g1[j][1]+=dh*.7;gb1[j]+=dh}gb2+=d}
+  function add(x,target,w){let q=f(x,true),err=q.y-target;total+=w*err*err;let d=2*w*err*x*q.p*(1-q.p);for(let j=0;j<N;j++){g2[j]+=d*q.z[j];let dh=d*W2[j]*(1-q.z[j]*q.z[j]);g1[j][0]+=dh*x;g1[j][1]+=dh*.7;gb1[j]+=dh}gb2+=d}
   obs.forEach(o=>add(o.x,o.y,1/obs.length));
   // Physics penalties: bounded sigmoid output, zero-intensity boundary and monotonic intensity response.
   for(let k=0;k<8;k++){let x=.08+k*.105,lo=f(x),hi=f(x+.06);if(hi<lo){add(x+.06,lo,lambda*.15);add(x,hi,lambda*.15)}}

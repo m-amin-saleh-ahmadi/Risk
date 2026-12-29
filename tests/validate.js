@@ -17,7 +17,7 @@ for (const id of ['flood','earthquake','landslide','wildfire','drought','heat','
 }
 assert.equal((app.match(/\{id:"(?:flood|seismic|slope|heat|fire|water)"/g)||[]).length,6,'Expected six mitigation packages');
 assert.equal((app.match(/\{id:"(?:rc|steel|isolated|masonry|lightsteel|hybrid)"/g)||[]).length,6,'Expected six structural typologies');
-for (const token of ['function train()','function topsis(','function calculate()','function run()','function csv()','function json()','servicePriority=risk*criticality','cascade=1+Math.min(.5','baseAal=hr.reduce','monotonic:points.every','clamp(sigmoid']) {
+for (const token of ['function train()','function topsis(','function calculate()','function run()','function csv()','function json()','servicePriority=risk*criticality','cascade=1+Math.min(.5','baseAal=hr.reduce','monotonic:points.every','y=clamp(x)*p']) {
   assert.ok(app.includes(token), 'Missing model invariant: ' + token);
 }
 assert.ok(css.includes('@media(max-width:1050px)'), 'Desktop/tablet breakpoint missing');

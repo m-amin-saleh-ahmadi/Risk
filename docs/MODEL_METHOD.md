@@ -15,7 +15,7 @@ This is **RiskChanges-inspired**, not the official RiskChanges application, its 
 7. Export JSON/CSV and print the report.
 
 ## Physics-informed surrogate
-The browser model is a small single-hidden-layer neural network with sigmoid output, trained using user-entered intensity / observed damage-ratio pairs when available. Otherwise, a synthetic physics-prior curve generates training points. The objective includes data fit, a zero-intensity boundary penalty, and pairwise monotonicity constraints. The sigmoid constrains output to [0, 1].
+The browser model is a small single-hidden-layer neural network with sigmoid output, trained using user-entered intensity / observed damage-ratio pairs when available. Otherwise, a synthetic physics-prior curve generates training points. The network response is parameterized as `D(x) = clamp(x, 0, 1) × sigmoid(gθ(x))`, so the zero-intensity boundary `D(0)=0` is exact by construction and the output remains in [0, 1]. The synthetic prior is normalized to satisfy the same zero-intensity boundary and unit-intensity upper endpoint. The objective includes data fit and pairwise monotonicity penalties; monotonicity is checked on a finite diagnostic grid and is not a proof over the continuous domain.
 
 This is a lightweight physics-constrained learning surrogate, **not a validated hazard-specific PINN solving a calibrated PDE**. It does not establish generalization to unseen regions or hazards. A full PINN extension requires hazard-specific governing equations, boundary/initial conditions, dimensional inputs, validated observations and independent validation.
 
