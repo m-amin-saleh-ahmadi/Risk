@@ -52,8 +52,7 @@
     return v.map((r,i)=>{const dp=Math.sqrt(r.reduce((s,x,j)=>s+(x-best[j])**2,0)),dm=Math.sqrt(r.reduce((s,x,j)=>s+(x-worst[j])**2,0));return {alternative:i+1,distanceBest:dp,distanceWorst:dm,score:dp+dm===0?0.5:dm/(dp+dm)};}).sort((a,b)=>b.score-a.score);
   }
   function parseCsv(text){
-    const lines=String(text).trim().split(/\r?
-/); if(lines.length<2) throw new Error("CSV needs a header and at least one row");
+    const lines=String(text).trim().split(/\r?\n/);
     const headers=lines[0].split(",").map(x=>x.trim().toLowerCase().replace(/^["']|["']$/g,""));
     const lat=headers.findIndex(x=>["lat","latitude","y"].includes(x)),lon=headers.findIndex(x=>["lon","lng","longitude","x"].includes(x));
     if(lat<0||lon<0) throw new Error("CSV must include latitude and longitude/lon columns");
