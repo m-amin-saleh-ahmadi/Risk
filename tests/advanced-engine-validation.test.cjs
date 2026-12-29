@@ -16,6 +16,8 @@ assert.ok(Number.isFinite(E.calculate('dewpoint',{temp:-5,rh:80}).value));
 const matrix=[[1,2],[2,1]];
 assert.throws(()=>E.topsis(matrix,[.5,.5],['benefit','other']),/direction/);
 assert.throws(()=>E.vikor(matrix,[.5,.5],['benefit','cost'],NaN),/finite/);
+assert.throws(()=>E.ahpWeights([[1,10],[.1,1]]),/1\/9–9/);
+assert.throws(()=>E.ahpWeights([[1.1,2],[.5,1]]),/diagonal/);
 const equal=Array.from({length:11},(_,i)=>Array.from({length:11},(_,j)=>i===j?1:1));
 const ahp=E.ahpWeights(equal);close(ahp.consistencyRatio,0);assert.equal(ahp.consistent,true);
 assert.throws(()=>E.entropyWeights([[1,2],[2,1]],['benefit','bad']),/Directions/);
