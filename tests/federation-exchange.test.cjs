@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const index=fs.readFileSync('index.html','utf8');
+const profile=JSON.parse(fs.readFileSync('data/learning-profile.json','utf8'));
+assert.match(index,/masa-global-footer\.js/,'Risk must load the canonical global footer and shared cognitive runtime');
+assert.match(index,/data-site="risk"/,'Risk source identity must be explicit in the shared site feed');
+assert.equal(profile.site_id,'risk');
+assert.ok(profile.modules.length>=4,'Risk specialist learning modules must be registered');
+assert.ok(profile.statistical_core.includes('regression_metrics'),'Risk must declare the shared statistical core');
+assert.ok(profile.physics_plugins.includes('shallow_water_2d'),'Risk must declare its flood physics plugin');
+assert.equal(profile.governance.automatic_promotion,false,'Risk model promotion must remain governed');
+console.log('Risk federation integration passed: canonical runtime loader, site identity, statistical and physics profile, and governance.');
