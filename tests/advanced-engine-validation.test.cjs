@@ -19,5 +19,5 @@ assert.throws(()=>E.vikor(matrix,[.5,.5],['benefit','cost'],NaN),/finite/);
 const equal=Array.from({length:11},(_,i)=>Array.from({length:11},(_,j)=>i===j?1:1));
 const ahp=E.ahpWeights(equal);close(ahp.consistencyRatio,0);assert.equal(ahp.consistent,true);
 assert.throws(()=>E.entropyWeights([[1,2],[2,1]],['benefit','bad']),/Directions/);
-assert.deepEqual(E.paretoFront([[1,2],[2,1],[3,3]],['benefit','cost']),[1,2]);
+assert.deepEqual(E.paretoFront([[1,2],[2,1],[0,3]],['benefit','cost']),[1,2]);
 console.log('Risk advanced-engine formula, physical-domain and MCDA regressions passed.');
