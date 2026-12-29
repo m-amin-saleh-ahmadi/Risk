@@ -3,7 +3,9 @@
   "use strict";
   const finite = (v,n)=>{const x=Number(v); if(!Number.isFinite(x)) throw new Error(n+" must be a finite number"); return x;};
   const positive = (v,n,allowZero=false)=>{const x=finite(v,n); if(allowZero?x<0:x<=0) throw new Error(n+(allowZero?" must be >= 0":" must be > 0")); return x;};
-  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));\n  const directionOK=d=>d==="benefit"||d==="cost";\n  const unitRange=(x,max,name)=>{const n=finite(x,name);if(n<0||n>max)throw new Error(name+" must be within 0–"+max);return n;};
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const directionOK=d=>d==="benefit"||d==="cost";
+  const unitRange=(x,max,name)=>{const n=finite(x,name);if(n<0||n>max)throw new Error(name+" must be within 0–"+max);return n;};
   const erf=x=>{const s=x<0?-1:1; x=Math.abs(x); const t=1/(1+0.3275911*x); const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return s*y;};
   const phi=z=>0.5*(1+erf(z/Math.SQRT2));
   function calculate(id,v){
@@ -39,7 +41,8 @@
     const m=matrix.length,n=matrix[0].length;
     if(matrix.some(r=>!Array.isArray(r)||r.length!==n||r.some(x=>!Number.isFinite(Number(x))))) throw new Error("Decision matrix must be rectangular and numeric");
     if(weights.length!==n||directions.length!==n) throw new Error("Weights and directions must match criteria count");
-    if(directions.some(d=>!directionOK(d))) throw new Error("Each criterion direction must be benefit or cost");\n    const w=weights.map(Number); if(w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((a,b)=>a+b,0)<=0) throw new Error("Weights must be non-negative and sum to > 0");
+    if(directions.some(d=>!directionOK(d))) throw new Error("Each criterion direction must be benefit or cost");
+    const w=weights.map(Number); if(w.some(x=>!Number.isFinite(x)||x<0)||w.reduce((a,b)=>a+b,0)<=0) throw new Error("Weights must be non-negative and sum to > 0");
     const sw=w.reduce((a,b)=>a+b,0); for(let j=0;j<n;j++) w[j]/=sw;
     const den=Array.from({length:n},(_,j)=>Math.sqrt(matrix.reduce((s,r)=>s+Number(r[j])**2,0)));
     if(den.some(x=>x===0)) throw new Error("A criterion column cannot be all zero");
@@ -49,7 +52,8 @@
     return v.map((r,i)=>{const dp=Math.sqrt(r.reduce((s,x,j)=>s+(x-best[j])**2,0)),dm=Math.sqrt(r.reduce((s,x,j)=>s+(x-worst[j])**2,0));return {alternative:i+1,distanceBest:dp,distanceWorst:dm,score:dp+dm===0?0.5:dm/(dp+dm)};}).sort((a,b)=>b.score-a.score);
   }
   function parseCsv(text){
-    const lines=String(text).trim().split(/\r?\n/); if(lines.length<2) throw new Error("CSV needs a header and at least one row");
+    const lines=String(text).trim().split(/\r?
+/); if(lines.length<2) throw new Error("CSV needs a header and at least one row");
     const headers=lines[0].split(",").map(x=>x.trim().toLowerCase().replace(/^["']|["']$/g,""));
     const lat=headers.findIndex(x=>["lat","latitude","y"].includes(x)),lon=headers.findIndex(x=>["lon","lng","longitude","x"].includes(x));
     if(lat<0||lon<0) throw new Error("CSV must include latitude and longitude/lon columns");
