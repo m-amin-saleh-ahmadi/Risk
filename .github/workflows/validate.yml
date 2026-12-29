@@ -17,3 +17,4 @@ jobs:
           node --check app.js
           node tests/validate.js
           node tests/model-regression.test.js
+          node tests/federation-exchange.test.cjs
