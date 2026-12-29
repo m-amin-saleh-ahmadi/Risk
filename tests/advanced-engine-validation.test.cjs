@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
+const test=require('node:test');
 require('../assets/js/advanced-lab-engine.js');
 const E=globalThis.MASALabEngine;
 const close=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t, String(a)+' != '+String(b));
