@@ -71,7 +71,7 @@
   function entropyWeights(matrix,directions){
     if(!Array.isArray(matrix)||matrix.length<2||!Array.isArray(matrix[0]))throw new Error("Entropy weighting needs a rectangular matrix");
     const n=matrix[0].length,m=matrix.length;if(n<2||matrix.some(r=>r.length!==n||r.some(x=>!Number.isFinite(Number(x)))))throw new Error("Matrix must be rectangular and numeric");
-    if(directions.length!==n)throw new Error("Directions must match criteria");
+    if(directions.length!==n||directions.some(d=>!directionOK(d)))throw new Error("Directions must match criteria and be benefit or cost");
     const k=1/Math.log(m),d=[];
     for(let j=0;j<n;j++){const col=matrix.map(r=>Number(r[j])),lo=Math.min(...col),hi=Math.max(...col),range=hi-lo;const norm=col.map(x=>range===0?0:(directions[j]==="cost"?(hi-x)/range:(x-lo)/range));const total=norm.reduce((a,b)=>a+b,0);const probs=total===0?norm.map(()=>1/m):norm.map(x=>x/total);const ent=-k*probs.reduce((s,p)=>s+(p>0?p*Math.log(p):0),0);d.push(Math.max(0,1-ent));}
     const total=d.reduce((a,b)=>a+b,0);return total===0?d.map(()=>1/n):d.map(x=>x/total);
