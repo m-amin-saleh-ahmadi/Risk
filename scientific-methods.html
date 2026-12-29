@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Scientific methods, data quality, uncertainty and validation protocol for the M.A.S.A. integrated multi-hazard risk studio.">
+<title>Scientific Methods &amp; Data | M.A.S.A. Risk Studio</title>
+<style>
+:root{color-scheme:light;--navy:#10263f;--blue:#1769aa;--teal:#087f8c;--ink:#1d2d40;--muted:#607187;--line:#dce5ed;--paper:#fff;--bg:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:linear-gradient(120deg,#10263f,#176080);color:#fff;padding:42px max(22px,calc((100vw - 1100px)/2))}header a{color:#aee8ed}header h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:12px 0}header p{max-width:780px;color:#d4e5ef}.wrap{max-width:1100px;margin:26px auto;padding:0 20px 60px}.nav,.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.nav{display:flex;gap:14px;flex-wrap:wrap}.nav a{color:var(--blue);font-weight:650;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card h2{margin:0 0 8px;font-size:20px}.card h3{margin:0 0 8px;font-size:16px}.muted{color:var(--muted)}.eq{background:#edf5f8;border-left:4px solid var(--teal);padding:13px 16px;border-radius:8px;font:16px Georgia,serif;overflow-wrap:anywhere}.tag{display:inline-block;background:#e8f4f5;color:#086b78;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}li{margin:5px 0}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">METHODS · DATA · VALIDATION</div>
+<h1>Scientific Methods &amp; Data</h1>
+<p>A transparent methodological reference for the M.A.S.A. risk-analysis workspace. This page documents the analytical sequence, core equations, data-quality controls and validation requirements used when interpreting multi-hazard risk outputs.</p>
+<p><a href="index.html">← Return to Van Westen Risk Studio</a></p>
+</header>
+<main class="wrap">
+<nav class="nav" aria-label="Related resources">
+<a href="index.html">Risk Studio</a>
+<a href="risk-knowledge-base.html">Risk Knowledge Base</a>
+<a href="risk-engineering-manual.html">Engineering Manual</a>
+<a href="research/2026-12-25-compound-flood-methods.html">Compound-flood methods</a>
+</nav>
+<section class="card">
+<h2>1. Analytical framework</h2>
+<p>Risk is evaluated as a function of hazard, exposure and vulnerability, with capacity and resilience represented explicitly where the available evidence supports them. These dimensions must remain distinguishable: a hazard-intensity layer is not itself a risk estimate, and exposure counts are not losses.</p>
+<div class="eq">Risk = f(Hazard, Exposure, Vulnerability, Capacity, Context)</div>
+<p class="muted">For quantitative applications, define the event set, intensity measure, spatial unit, exposed inventory, vulnerability function, loss metric and temporal reference before calculating results.</p>
+</section>
+<div class="grid">
+<section class="card"><h3>2. Hazard characterization</h3><ul><li>Define event type, magnitude/intensity, duration, footprint and temporal probability.</li><li>Separate observed, modelled and scenario-based hazard layers.</li><li>Record model resolution, calibration period, boundary conditions and limitations.</li><li>For compound events, preserve dependence and event sequencing rather than assuming independence.</li></ul></section>
+<section class="card"><h3>3. Exposure inventory</h3><ul><li>Specify assets, population, infrastructure and service dependencies.</li><li>Record geometry, reference date, units, positional accuracy and completeness.</li><li>Use consistent spatial identifiers and avoid double-counting intersecting assets.</li><li>Distinguish total exposure from exposed elements within a hazard footprint.</li></ul></section>
+<section class="card"><h3>4. Vulnerability and capacity</h3><ul><li>Use vulnerability functions appropriate to asset class and intensity measure.</li><li>Document fragility, damage-state or consequence assumptions.</li><li>Represent coping capacity and mitigation as explicit parameters or scenarios.</li><li>Do not transfer a function to a different region or asset class without justification.</li></ul></section>
+<section class="card"><h3>5. Loss estimation</h3><p>For event scenario <em>i</em>, estimate direct loss from exposed value and the applicable damage/loss ratio. Indirect and cascading losses require a separate model boundary and should not be silently mixed with direct physical damage.</p><div class="eq">Lᵢ = Σⱼ Vⱼ · rⱼ(Iᵢ)</div><p class="muted">Vⱼ: exposed value of asset j; rⱼ: vulnerability or loss ratio at intensity Iᵢ.</p></section>
+</div>
+<section class="card">
+<h2>6. Probabilistic metrics</h2>
+<div class="grid">
+<div><h3>Annual exceedance probability</h3><div class="eq">P(N ≥ 1) = 1 − e<sup>−λT</sup></div><p class="muted">For a stationary Poisson process with rate λ over interval T. The stationarity and independence assumptions must be tested or stated.</p></div>
+<div><h3>Expected annual loss</h3><div class="eq">EAL = Σᵢ pᵢ Lᵢ</div><p class="muted">A discrete approximation over mutually exclusive event scenarios; for continuous hazard frequency, integrate loss over the annual exceedance-frequency curve.</p></div>
+</div>
+<p>Report the loss basis (economic, physical, service-disruption or human impact), currency/base year, discounting convention, time horizon and uncertainty interval. Do not treat a scenario loss as an annualized loss without a probability model.</p>
+</section>
+<section class="card">
+<h2>7. Multi-criteria decision analysis</h2>
+<p>When alternatives are ranked using MCDA, define the decision objective, alternatives, criteria, direction of preference, normalization method and weights before interpreting ranks. Perform sensitivity analysis on weights and normalization choices. PROMETHEE, ELECTRE and other outranking methods express preference structures; their rankings are not probabilities and should not be presented as such.</p>
+</section>
+<section class="card">
+<h2>8. Data quality, uncertainty and reproducibility</h2>
+<ul>
+<li><strong>Provenance:</strong> source organization, dataset title/version, retrieval date, licence and processing history.</li>
+<li><strong>Spatial quality:</strong> coordinate reference system, resolution, scale, positional accuracy and resampling.</li>
+<li><strong>Temporal quality:</strong> observation window, update frequency, temporal mismatch and trend assumptions.</li>
+<li><strong>Model uncertainty:</strong> parameter, structural, scenario and sampling uncertainty.</li>
+<li><strong>Reproducibility:</strong> preserve input snapshots, configuration, software version, random seed and output metadata.</li>
+<li><strong>Communication:</strong> distinguish measured values, model outputs, assumptions and expert judgement.</li>
+</ul>
+</section>
+<section class="card">
+<h2>9. Validation and quality assurance</h2>
+<ol>
+<li>Check input schemas, units, coordinate systems, missing values and geometry validity.</li>
+<li>Verify calculations with hand-worked benchmark cases and dimensional analysis.</li>
+<li>Compare model outputs with independent observations or documented historical events.</li>
+<li>Use spatial/temporal holdouts where data volume permits; avoid leakage between training and validation samples.</li>
+<li>Run sensitivity and uncertainty analyses and report where rankings or decisions are unstable.</li>
+<li>Record limitations, failed tests and the conditions under which the model should not be used.</li>
+</ol>
+</section>
+<section class="card">
+<h2>10. Interpretation boundary</h2>
+<p>This workspace is a research and decision-support aid, not a substitute for statutory hazard mapping, engineering design approval, emergency command or a qualified professional assessment. Outputs should be reviewed against local standards, authoritative data and the intended decision context. Where data are incomplete, report the gap rather than manufacturing precision.</p>
+</section>
+<footer> M.A.S.A. · Multi-hazard risk · Scientific methods and data quality reference</footer>
+</main>
+</body>
+</html>
