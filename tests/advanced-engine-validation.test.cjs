@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
+const test=require('node:test');
 require('../assets/js/advanced-lab-engine.js');
 const E=globalThis.MASALabEngine;
 const close=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t, String(a)+' != '+String(b));
@@ -23,3 +24,31 @@ const ahp=E.ahpWeights(equal);close(ahp.consistencyRatio,0);assert.equal(ahp.con
 assert.throws(()=>E.entropyWeights([[1,2],[2,1]],['benefit','bad']),/Directions/);
 assert.deepEqual(E.paretoFront([[1,2],[2,1],[0,3]],['benefit','cost']),[2]);
 console.log('Risk advanced-engine formula, physical-domain and MCDA regressions passed.');
+
+
+test('all deterministic screening calculators return independent reference vectors',()=>{
+ const close=(actual,expected,tol=1e-8)=>assert.ok(Math.abs(actual-expected)<=tol,actual+' != '+expected);
+ close(E.calculate('aal',{annualProbability:.1,loss:1000}).value,100);
+ close(E.calculate('poisson',{rate:.1,years:10}).value,1-Math.exp(-1));
+ close(E.calculate('riskindex',{hazard:.5,exposure:.6,vulnerability:.8,capacity:.2}).value,.192);
+ close(E.calculate('rational',{runoff:.5,intensity:60,area:10}).value,.834);
+ const ci=E.calculate('ci',{mean:10,sd:2,n:4});close(ci.lower,8.04);close(ci.upper,11.96);
+ assert.equal(E.calculate('samplesize',{z:1.96,sd:10,error:2}).value,97);
+ close(E.calculate('cv',{mean:10,sd:2}).value,20);
+ close(E.calculate('fragility',{im:1,median:1,beta:.5}).value,.5,1e-6);
+ close(E.calculate('cascade',{p:.2,q:.5,steps:2}).value,.05);
+ const paint=E.calculate('paint',{area:100,dft:100,vs:50,te:50});close(paint.theoretical,20);close(paint.value,40);close(paint.coverage,5);
+ close(E.calculate('wft',{dft:100,vs:50}).value,200);
+ assert.ok(Math.abs(E.calculate('dewpoint',{temp:20,rh:50}).value-9.255)<.02);
+ close(E.calculate('salt',{conc:10,volume:.01,area:.001}).value,100);
+ close(E.calculate('abrasive',{area:100,rate:10}).value,1000);
+ close(E.calculate('beam',{w:10,L:6}).value,45);
+ close(E.calculate('deflection',{w:10,L:6,E:30000000,I:.001}).value,5.625);
+ close(E.calculate('concrete',{L:2,b:3,h:4}).value,24);
+ close(E.calculate('rebar',{d:16}).value,256/162);
+ close(E.calculate('manning',{n:.03,area:2,radius:.5,slope:.001}).value,1.328,.002);
+ close(E.calculate('resilience',{robustness:4,redundancy:3,resourcefulness:5,rapidity:4}).value,.8);
+ const npv=E.calculate('npv',{cost:100,benefit:30,rate:5,years:5});close(npv.value,29.884,.01);close(npv.benefitCostRatio,1.29884,.0001);
+ close(E.calculate('loop',{a:-1,b:2,c:3}).value,-6);
+ close(E.calculate('stockflow',{stock:100,inflow:10,outflow:4,time:3}).value,118);
+});
