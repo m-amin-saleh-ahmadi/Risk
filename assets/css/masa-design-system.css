@@ -130,3 +130,21 @@ body :where(pre,code,.formula,.equation,.table-wrap,.table-responsive){max-width
  body :where(.card,.panel,.module,.tool-card,.feature-card,.workspace-card){padding:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Risk domain layer · uncertainty, consequence and decision traceability */
+:root{--masa-domain-accent:#e7b86a;--masa-domain-soft:rgba(231,184,106,.11)}
+:where(.risk-card,.risk-panel,.decision-card,.scenario-card,.mitigation-card){
+  border:1px solid var(--masa-border-soft);border-radius:16px;
+  background:linear-gradient(145deg,rgba(25,42,59,.96),rgba(12,25,40,.97));
+}
+:where(.risk-card,.decision-card,.scenario-card,.mitigation-card){padding:clamp(16px,2.2vw,24px)}
+:where(.risk-score,.risk-level,.scenario-label){
+  display:inline-flex;align-items:center;border:1px solid rgba(231,184,106,.34);
+  border-radius:999px;padding:4px 10px;background:var(--masa-domain-soft);color:#f0cc8d;font-weight:750;
+}
+:where(.risk-metric,.decision-metric){font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:where(.risk-card,.decision-card,.scenario-card) :where(p,li){line-height:1.8}
+:where(.risk-table,.scenario-table){width:100%;border-collapse:collapse}
+:where(.risk-table,.scenario-table) :where(th,td){padding:10px 12px;border-bottom:1px solid var(--masa-border-soft);text-align:start}
+:where(.risk-warning,.model-limitation){border-inline-start:3px solid #e7b86a;padding:12px 15px;background:rgba(231,184,106,.08);border-radius:0 10px 10px 0}
